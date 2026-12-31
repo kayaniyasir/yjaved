@@ -2,6 +2,8 @@
 (()=>{"use strict";
  const head=document.querySelector(".site-header"), menu=head?.querySelector(".site-nav"), toggle=head?.querySelector(".menu-toggle");
  if(head&&menu&&toggle){
+  const legacyService=[...menu.querySelectorAll("a")].find(a=>a.getAttribute("href")==="grants.html"&&a.textContent.trim()==="Research service");
+  if(legacyService){legacyService.href="academic-service.html";legacyService.textContent="Academic & professional service"}
   const groups=[...menu.querySelectorAll("details.nav-group")];
   const mobile=()=>matchMedia("(max-width: 1150px)").matches;
   const closeGroups=(keep)=>groups.forEach(g=>{if(g!==keep)g.open=false});
