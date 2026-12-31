@@ -6,6 +6,14 @@
   const nav = header.querySelector('#primary-nav');
   const groups = [...header.querySelectorAll('.nav-group')];
   if (!toggle || !nav) return;
+  const researchDropdown = nav.querySelector('[data-group="research"] .nav-dropdown');
+  if (researchDropdown && !researchDropdown.querySelector('a[href="academic-service.html"]')) {
+    const link = document.createElement("a");
+    link.href = "academic-service.html";
+    link.dataset.page = "academic-service.html";
+    link.textContent = "Academic & professional service";
+    researchDropdown.append(link);
+  }
   const mobile = () => window.matchMedia('(max-width: 980px)').matches;
   const closeGroups = (except) => groups.forEach(group => {
     if (group !== except) group.open = false;
@@ -50,6 +58,7 @@
     'research.html': 'research',
     'publications.html': 'research',
     'research-achievements.html': 'research',
+    'academic-service.html': 'research',
     'services.html': 'expertise',
     'java.html': 'teaching',
     'java-ksa.html': 'teaching',
